@@ -264,10 +264,10 @@ export default function HomePage() {
       if (rect.top < windowHeight * 0.8 && rect.bottom > 0) {
         setStatsAnimated(true);
         
-        // Animate calls booked (150+) - Ultra fast
+        // Animate calls booked (214+) - Ultra fast
         const animateCallsBooked = () => {
           let current = 0;
-          const target = 150;
+          const target = 214;
           const increment = target / 10; // 10 frames for ultra fast animation
           const timer = setInterval(() => {
             current += increment;
@@ -280,10 +280,10 @@ export default function HomePage() {
           }, 4); // Ultra fast ~250fps
         };
         
-        // Animate total views (555K+) - Ultra fast
+        // Animate total views (14M+) - Ultra fast
         const animateTotalViews = () => {
           let current = 0;
-          const target = 555;
+          const target = 14;
           const increment = target / 10;
           const timer = setInterval(() => {
             current += increment;
@@ -296,10 +296,10 @@ export default function HomePage() {
           }, 4);
         };
         
-        // Animate watch hours (100,000) - Ultra fast
+        // Animate active creators (42+) - Ultra fast
         const animateWatchHours = () => {
           let current = 0;
-          const target = 100000;
+          const target = 42;
           const increment = target / 10;
           const timer = setInterval(() => {
             current += increment;
@@ -558,6 +558,7 @@ export default function HomePage() {
 
   // Array of all thumbnail images - optimized for performance
   const thumbnails = [
+    '/hero-thumb-1.png', '/hero-thumb-2.png', '/hero-thumb-3.png',
     '/t1.png', '/t2.png', '/t3.png', '/t4.png', '/t5.jpeg', '/t6.jpeg', '/t7.jpeg', '/t8.jpeg', 
     '/t9.jpeg', '/t10.jpeg', '/t11.jpeg', '/t12.jpeg', '/t13.jpeg', '/t14.jpeg', '/t15.jpeg', 
     '/t16.jpg', '/17.png'
@@ -565,7 +566,7 @@ export default function HomePage() {
 
   // Preload critical images
   useEffect(() => {
-    const criticalImages = ['/t1.png', '/t2.png', '/t3.png', '/t4.png'];
+    const criticalImages = ['/hero-thumb-1.png', '/hero-thumb-2.png', '/hero-thumb-3.png', '/t1.png'];
     criticalImages.forEach(src => {
       const img = new Image();
       img.src = src;
@@ -583,7 +584,7 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-black text-white bg-gradient-animate">
+    <div className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-black text-white bg-gradient-animate overflow-x-hidden">
       {/* Background glow effects */}
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 opacity-30">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
@@ -594,7 +595,7 @@ export default function HomePage() {
 
       <main className="container mx-auto px-4 py-8 pt-32">
         {/* ADIOS STUDIOS Logo Section - Top left positioning */}
-        <div className="absolute top-8 left-35 z-10">
+        <div className="absolute top-4 left-4 md:top-8 md:left-35 z-10 scale-75 origin-top-left md:scale-100 hidden sm:block">
           {/* ADIOS STUDIOS Logo */}
           <div className="flex flex-col items-start">
             <div className="flex items-center rounded-md overflow-hidden shadow-lg border border-gray-600/70">
@@ -627,18 +628,12 @@ export default function HomePage() {
           
           <div className="relative z-10">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold font-urbanist-bold mb-4 leading-tight tracking-wide text-white">
-              <div className="animate-slide-up-1"><span className="whitespace-nowrap">We'll Book <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500">10-30 Qualified Calls</span> Every</span></div>
-              <div className="animate-slide-up-2 -ml-8"><span className="whitespace-nowrap">Month Using Our YouTube-Hormozi-Engine</span></div>
+              <div className="animate-slide-up-1"><span className="whitespace-normal md:whitespace-nowrap">We'll Book <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500">10-30 Qualified Calls</span> Every</span></div>
+              <div className="animate-slide-up-2 md:-ml-8"><span className="whitespace-normal md:whitespace-nowrap">Month Using Our YouTube Content System</span></div>
               <div className="animate-slide-up-3 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-400">
                 (Or You Don't Pay)
               </div>
             </h1>
-            
-
-            <p className="text-lg md:text-xl text-gray-200 mb-6 max-w-3xl mx-auto animate-summon-rise" style={{fontFamily: 'Urbanist, sans-serif', fontWeight: 600, fontStyle: 'italic'}}>
-              <span className="whitespace-nowrap -ml-4">In just 60 days, with only 2 hours of raw content / month Add $10K to $25K in your revenue </span><br />
-              <span className="whitespace-nowrap">Ideation-Production-Youtube funnel We handle Everything </span>
-            </p>
           </div>
         </div>
 
@@ -646,16 +641,16 @@ export default function HomePage() {
         <VideoSection />
 
         {/* CTA Button - Top Right Positioned */}
-        <div className="fixed top-8 right-8 z-50">
+        <div className="fixed top-4 right-4 md:top-8 md:right-8 z-50 scale-75 origin-top-right md:scale-100 hidden sm:block">
           <a
             href="https://calendly.com/feltaditya/discovery-meeting"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-black hover:bg-gray-800 text-white px-6 py-3 text-sm font-bold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-2xl shadow-lg border border-white/20 hover:border-white/60 relative overflow-hidden group cursor-pointer"
+            className="inline-block bg-black/80 backdrop-blur-md hover:bg-black text-white px-6 py-3 text-sm font-bold rounded-full transition-all duration-500 hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-blue-500/30 border border-white/10 hover:border-blue-400/50 relative overflow-hidden group cursor-pointer"
             style={{ cursor: 'pointer' }}
           >
-            <span className="relative z-10">Book A Call</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/0 via-yellow-400/30 to-yellow-400/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 rounded-full"></div>
+            <span className="relative z-10 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-300 transition-all duration-300">Book A Call</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-cyan-400/20 to-blue-500/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 rounded-full"></div>
           </a>
         </div>
 
@@ -1215,102 +1210,108 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Portfolio Carousel */}
-          <div className="relative mb-12">
-            {/* Left Fade Effect */}
-            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none"></div>
-            
-            {/* Right Fade Effect */}
-            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none"></div>
+          {/* Premium Portfolio Carousel */}
+          <div className="relative mb-8 overflow-hidden py-12">
+            {/* Fade effects removed per user request for a cleaner desktop view */}
             
             {/* Carousel Container */}
-            <div className="flex overflow-hidden relative">
-              <div className="flex transition-transform duration-500 ease-in-out" id="portfolio-carousel" ref={carouselRef} style={{ width: `${thumbnails.length * 100}%` }}>
-                                {thumbnails.map((thumbnail, index) => (
-                  <div key={index} className="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-6">
-                    <div className={`relative overflow-hidden shadow-lg bg-black group cursor-pointer transition-all duration-300 border-2 ${
-                      index === currentSlide ? 'transform scale-105 shadow-2xl border-transparent' : 'transform scale-100 hover:scale-105 border-transparent'
-                    }`}>
-                                            <div className="aspect-video relative">
+            <div className="flex relative items-center justify-start">
+              <div 
+                className="flex transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] items-center" 
+                id="portfolio-carousel" 
+                ref={carouselRef} 
+                style={{ width: `${thumbnails.length * 100}%` }}
+              >
+                {thumbnails.map((thumbnail, index) => {
+                  return (
+                    <div key={index} className="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-2 md:px-4 transition-all duration-700 relative flex items-center justify-center">
+                      <div className="relative w-full transition-all duration-500 ease-out cursor-pointer group"
+                      onClick={() => goToSlide(index)}
+                      >
                         {/* Loading State */}
-                        <div className="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                        <div className="absolute inset-0 flex items-center justify-center z-0">
                           <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
                         </div>
                         
                         <img 
                           src={thumbnail} 
                           alt={`Portfolio Thumbnail ${index + 1}`} 
-                          className="w-full h-full object-contain relative z-10"
+                          className="w-full h-auto max-h-[70vh] object-contain relative z-10 transition-all duration-500 rounded-2xl bg-transparent shadow-[0_8px_30px_rgba(0,0,0,0.5)] border border-white/10 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] group-hover:border-blue-400 group-hover:scale-105"
                           loading="lazy"
-                            onError={(e) => {
-                              console.error(`Failed to load image: ${thumbnail}`);
-                              const img = e.currentTarget;
-                              img.style.display = 'none';
-                              const fallback = img.nextElementSibling as HTMLElement;
-                              if (fallback) fallback.style.display = 'flex';
-                            }}
-                            onLoad={(e) => {
-                              console.log(`Successfully loaded: ${thumbnail}`);
-                              const img = e.currentTarget;
-                              const loader = img.previousElementSibling as HTMLElement;
-                              if (loader) loader.style.display = 'none';
-                            }}
-                          />
-                          
-                          {/* Fallback for failed images */}
-                          <div className="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center z-20" style={{ display: 'none' }}>
-                            <div className="text-center">
-                              <div className="w-16 h-16 bg-gray-600 rounded-full mx-auto mb-4 flex items-center justify-center">
-                                <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                </svg>
-                              </div>
-                              <p className="text-gray-400 text-sm">Image {index + 1}</p>
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            img.style.display = 'none';
+                            const fallback = img.parentElement?.querySelector('.fallback-view') as HTMLElement;
+                            if (fallback) fallback.style.display = 'flex';
+                          }}
+                          onLoad={(e) => {
+                            const img = e.currentTarget;
+                            const loader = img.parentElement?.querySelector('.animate-spin')?.parentElement as HTMLElement;
+                            if (loader) loader.style.display = 'none';
+                          }}
+                        />
+                        
+                        {/* Fallback for failed images */}
+                        <div className="fallback-view absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl flex items-center justify-center z-20" style={{ display: 'none' }}>
+                          <div className="text-center">
+                            <div className="w-16 h-16 bg-gray-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                              <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                              </svg>
                             </div>
                           </div>
-                        {/* Portfolio Image Overlay */}
-                        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
-                        <div className="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300">
-                          View
+                        </div>
+                        
+                        {/* Play Button Overlay (Visible on hover) */}
+                        <div className="absolute inset-0 flex items-center justify-center transition-all duration-300 opacity-0 z-30 pointer-events-none group-hover:opacity-100">
+                          <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-[0_0_30px_rgba(0,0,0,0.5)] transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 pointer-events-auto hover:bg-blue-500/80 hover:scale-110 hover:border-blue-300">
+                            <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
-            {/* Navigation Arrows */}
+            {/* Premium Glassmorphism Navigation Arrows */}
             <button 
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 w-10 h-10 bg-black bg-opacity-50 rounded-full flex items-center justify-center text-white hover:bg-opacity-75 transition-all duration-200 z-10"
+              className="absolute left-2 md:left-8 top-1/2 transform -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-black/50 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-black/80 hover:scale-110 hover:border-white/40 transition-all duration-300 z-30 shadow-[0_4px_20px_rgba(0,0,0,0.5)] group"
               onClick={() => navigateCarousel('prev')}
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 md:w-6 md:h-6 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <button 
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 w-10 h-10 bg-black bg-opacity-50 rounded-full flex items-center justify-center text-white hover:bg-opacity-75 transition-all duration-200 z-10"
+              className="absolute right-2 md:right-8 top-1/2 transform -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-black/50 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-black/80 hover:scale-110 hover:border-white/40 transition-all duration-300 z-30 shadow-[0_4px_20px_rgba(0,0,0,0.5)] group"
               onClick={() => navigateCarousel('next')}
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
           </div>
 
-          {/* Pagination Dots */}
-          <div className="flex justify-center items-center gap-2 mb-8 flex-wrap">
+          {/* Premium Pagination Pills */}
+          <div className="flex justify-center items-center gap-2 mb-12 flex-wrap px-4">
             {thumbnails.map((_, index) => (
               <button
                 key={index}
-                className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                  index === currentSlide ? 'bg-white scale-125' : 'bg-white bg-opacity-30'
-                }`}
                 onClick={() => goToSlide(index)}
+                className={`transition-all duration-500 rounded-full ${
+                  index === currentSlide 
+                    ? 'w-8 h-2 bg-gradient-to-r from-blue-400 to-cyan-400 shadow-[0_0_10px_rgba(59,130,246,0.8)]' 
+                    : 'w-2 h-2 bg-white/20 hover:bg-white/50'
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
               />
             ))}
           </div>
+
 
           {/* Portfolio section ends here */}
         </div>
@@ -1463,7 +1464,7 @@ export default function HomePage() {
                   </div>
                   <div className="ml-5">
                     <h4 className="text-white font-semibold text-base">Aryan Tripathi</h4>
-                    <p className="text-gray-400 text-sm">Myzer Marketing • 100K+ Subscribers</p>
+                    <p className="text-gray-400 text-sm">Myzer Marketing • 88K+ Subscribers</p>
                   </div>
                 </div>
               </div>
@@ -1476,19 +1477,19 @@ export default function HomePage() {
               <div className="text-4xl md:text-5xl font-bold text-white mb-2">
                 {callsBooked}+
               </div>
-              <div className="text-gray-400 text-sm">Calls Booked</div>
+              <div className="text-gray-400 text-sm">Qualified Calls Booked</div>
             </div>
             <div className="stats-card text-center opacity-0 transition-all duration-700 ease-out" style={{ transform: 'translateY(30px)', transitionDelay: '800ms' }}>
               <div className="text-4xl md:text-5xl font-bold text-white mb-2">
-                {totalViews}K+
+                {totalViews}M+
               </div>
-              <div className="text-gray-400 text-sm">Total Views</div>
+              <div className="text-gray-400 text-sm">Views Generated</div>
             </div>
             <div className="stats-card text-center opacity-0 transition-all duration-700 ease-out" style={{ transform: 'translateY(30px)', transitionDelay: '1000ms' }}>
               <div className="text-4xl md:text-5xl font-bold text-white mb-2">
-                {watchHours.toLocaleString()}
+                {watchHours.toLocaleString()}+
               </div>
-              <div className="text-gray-400 text-sm">Watch Hours</div>
+              <div className="text-gray-400 text-sm">Active Creators Scaled</div>
             </div>
           </div>
 

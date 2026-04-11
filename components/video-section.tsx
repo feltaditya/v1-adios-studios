@@ -27,30 +27,30 @@ const VideoSection = memo(function VideoSection() {
       </div>
 
       {/* CTA Buttons below VSL */}
-      <div className="mt-16 mb-32 flex items-center justify-center gap-6">
+      <div className="mt-10 mb-20 md:mt-16 md:mb-32 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full px-4">
         {/* Book A Call (rectangular-rounded) */}
-        <div className="relative inline-block">
+        <div className="relative inline-block w-full sm:w-auto">
           {/* Subtle background glow */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/10 via-cyan-500/15 to-blue-500/10 rounded-2xl blur-xl opacity-60"></div>
-          <div className="absolute -inset-2 bg-gradient-to-r from-white/5 via-white/10 to-white/5 rounded-xl blur-lg opacity-40"></div>
+          <div className="absolute -inset-2 md:-inset-4 bg-gradient-to-r from-blue-500/10 via-cyan-500/15 to-blue-500/10 rounded-2xl blur-xl opacity-60"></div>
+          <div className="absolute -inset-1 md:-inset-2 bg-gradient-to-r from-white/5 via-white/10 to-white/5 rounded-xl blur-lg opacity-40"></div>
 
           <a
             href="https://calendly.com/feltaditya/discovery-meeting"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-block bg-black hover:bg-gray-900 text-white px-10 py-5 text-lg md:text-xl font-bold rounded-xl transition-all duration-300 hover:scale-105 shadow-lg border border-white/20 hover:border-white/40 overflow-hidden group cursor-pointer"
+            className="relative flex items-center justify-center bg-black hover:bg-gray-900 text-white px-6 py-3.5 md:px-10 md:py-5 text-base md:text-xl font-bold rounded-xl md:rounded-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-blue-500/30 border border-white/20 hover:border-blue-400/50 overflow-hidden group w-full cursor-pointer"
             style={{ cursor: 'pointer' }}
           >
-            <span className="relative z-10">Book A Call</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/0 via-yellow-400/20 to-yellow-400/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 rounded-xl"></div>
+            <span className="relative z-10 w-full text-center whitespace-nowrap group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-300 transition-all duration-300">Book A Call</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-cyan-400/20 to-blue-500/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 rounded-xl md:rounded-2xl"></div>
           </a>
         </div>
 
         {/* See Our Work (scroll to portfolio) */}
-        <div className="relative inline-block">
+        <div className="relative inline-block w-full sm:w-auto mt-2 sm:mt-0">
           {/* Subtle background glow */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/10 via-cyan-500/15 to-blue-500/10 rounded-2xl blur-xl opacity-60"></div>
-          <div className="absolute -inset-2 bg-gradient-to-r from-white/5 via-white/10 to-white/5 rounded-xl blur-lg opacity-40"></div>
+          <div className="absolute -inset-2 md:-inset-4 bg-gradient-to-r from-blue-500/10 via-cyan-500/15 to-blue-500/10 rounded-2xl blur-xl opacity-60"></div>
+          <div className="absolute -inset-1 md:-inset-2 bg-gradient-to-r from-white/5 via-white/10 to-white/5 rounded-xl blur-lg opacity-40"></div>
 
           <a
             href="#portfolio"
@@ -61,11 +61,11 @@ const VideoSection = memo(function VideoSection() {
                 el.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }
             }}
-            className="relative inline-block bg-black hover:bg-gray-900 text-white px-10 py-5 text-lg md:text-xl font-bold rounded-xl transition-all duration-300 hover:scale-105 shadow-lg border border-white/20 hover:border-white/40 overflow-hidden group cursor-pointer"
+            className="relative flex items-center justify-center bg-black hover:bg-gray-900 text-white px-6 py-3.5 md:px-10 md:py-5 text-base md:text-xl font-bold rounded-xl md:rounded-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-cyan-500/30 border border-white/20 hover:border-cyan-400/50 overflow-hidden group w-full cursor-pointer"
             style={{ cursor: 'pointer' }}
           >
-            <span className="relative z-10">See Our Work</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/0 via-yellow-400/20 to-yellow-400/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 rounded-xl"></div>
+            <span className="relative z-10 w-full text-center whitespace-nowrap group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-300 group-hover:to-blue-400 transition-all duration-300">See Our Work</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-blue-400/20 to-cyan-500/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 rounded-xl md:rounded-2xl"></div>
           </a>
         </div>
       </div>

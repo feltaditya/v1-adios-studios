@@ -35,7 +35,7 @@ function PreconnectWistia() {
 
 function VideoCard({ video }: { video: Video }) {
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black/70 border border-blue-500/20 shadow-2xl backdrop-blur-sm group">
+    <div className="relative aspect-video w-full overflow-hidden rounded-md bg-black/70 border border-blue-500/20 shadow-2xl backdrop-blur-sm group">
       <div className="absolute inset-0">
         <wistia-player media-id={video.wistiaId} aspect="1.7777777777777777"></wistia-player>
       </div>

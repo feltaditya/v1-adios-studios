@@ -46,9 +46,9 @@ const ReelCard = memo(function ReelCard({ reel, t }: { reel: Reel; t: number }) 
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900/40 to-gray-800/20 backdrop-blur-xl border border-gray-700/30 shadow-2xl hover:shadow-blue-500/20 transition-all duration-700 ease-out hover:scale-[1.02]">
+      <div className="relative overflow-hidden rounded-md bg-gradient-to-br from-gray-900/40 to-gray-800/20 backdrop-blur-xl border border-gray-700/30 shadow-2xl hover:shadow-blue-500/20 transition-all duration-700 ease-out hover:scale-[1.02]">
         {/* Glassy overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-md"></div>
         
         <div className="aspect-[9/16] relative z-10">
           {/* Wistia Player (preferred when wistiaId present) */}
@@ -293,9 +293,9 @@ export default function ReelShowcase() {
         </p>
       </div>
 
-      <div className="lg:grid lg:grid-cols-3 gap-6 lg:gap-10 flex lg:block overflow-x-auto no-scrollbar -mx-4 px-4 space-x-4 lg:space-x-0 scroll-smooth snap-x snap-mandatory">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-10 lg:gap-10 px-4 max-w-sm sm:max-w-none mx-auto w-full">
         {reels.map((reel, idx) => (
-          <div key={reel.id} className="reel-card lg:contents min-w-[240px] sm:min-w-[280px] md:min-w-[320px] snap-center opacity-0 transition-all duration-700 ease-out" style={{ transform: 'translateY(50px)', transitionDelay: `${idx * 200}ms` }}>
+          <div key={reel.id} className="reel-card w-full mx-auto opacity-0 transition-all duration-700 ease-out" style={{ transform: 'translateY(50px)', transitionDelay: `${idx * 200}ms` }}>
             <ReelCard reel={reel} t={idx === 0 ? 1 : idx === 1 ? 2 : 1.5} />
           </div>
         ))}

@@ -3,11 +3,11 @@ import { Button } from "@/components/ui/button"
 export default function Navigation() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full py-6">
-      <div className="flex justify-center">
-        <div className="bg-black/20 backdrop-blur-md rounded-full border border-white/20 shadow-2xl py-4 px-8 max-w-2xl">
+      <div className="flex justify-center px-4 md:px-0">
+        <div className="bg-black/20 backdrop-blur-md rounded-full border border-white/20 shadow-2xl py-3 px-4 md:py-4 md:px-8 w-full max-w-fit md:max-w-2xl mx-auto">
           <div className="flex items-center justify-between">
             {/* Personal Branding Card */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 md:gap-3">
               {/* Circular Profile Picture with White Outline */}
               <div className="relative">
                 <div className="w-10 h-10 rounded-full border-2 border-white/30 overflow-hidden shadow-lg">
